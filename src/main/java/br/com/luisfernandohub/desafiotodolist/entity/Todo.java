@@ -1,6 +1,8 @@
 package br.com.luisfernandohub.desafiotodolist.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import org.hibernate.annotations.Comment;
 
 @Entity
@@ -9,10 +11,15 @@ public class Todo {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+    @NotBlank
     private String name;
+    @NotBlank
     private String description;
     private boolean isClosed;
     private int priority;
+
+    public Todo() {
+    }
 
     public Todo(String name, String description, boolean isClosed, int priority) {
         this.name = name;
@@ -45,11 +52,11 @@ public class Todo {
         this.description = description;
     }
 
-    public boolean isClosed() {
+    public boolean getIsClosed() {
         return isClosed;
     }
 
-    public void setClosed(boolean closed) {
+    public void setIsClosed(boolean closed) {
         isClosed = closed;
     }
 

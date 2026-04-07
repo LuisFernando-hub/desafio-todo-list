@@ -2,6 +2,7 @@ package br.com.luisfernandohub.desafiotodolist.controller;
 
 import br.com.luisfernandohub.desafiotodolist.entity.Todo;
 import br.com.luisfernandohub.desafiotodolist.service.TodoService;
+import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -16,7 +17,7 @@ public class TodoController {
     }
 
     @PostMapping
-    public List<Todo> create(@RequestBody Todo todo) {
+    public List<Todo> create(@RequestBody @Valid Todo todo) {
         return todoService.create(todo);
     }
 
@@ -31,7 +32,7 @@ public class TodoController {
     }
 
     @DeleteMapping("{id}")
-    public List<Todo> delete(@PathVariable Long id) {
+    public List<Todo> delete(@PathVariable @Valid Long id) {
         return todoService.delete(id);
     }
 
